@@ -19,7 +19,7 @@
 #include <time.h>
 #include <unistd.h>
 
-#define CURVE_SHELL_VERSION "0.2.8"
+#define CURVE_SHELL_VERSION "0.2.9"
 
 static void usage(FILE *out)
 {

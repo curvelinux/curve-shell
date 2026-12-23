@@ -842,7 +842,7 @@ static void test_dock_config_parse_save_pin_unpin_reorder_hide(void)
 	assert(cfg.dock_hidden == false);
 	assert(cfg.pinned_count == 5);
 	assert(strcmp(cfg.pinned[0], "foot") == 0);
-	assert(strcmp(cfg.pinned[1], "firefox") == 0);
+	assert(strcmp(cfg.pinned[1], "browser") == 0);
 	assert(strcmp(cfg.pinned[2], "thunar") == 0);
 	assert(strcmp(cfg.pinned[3], "ee") == 0);
 	assert(strcmp(cfg.pinned[4], "settings") == 0);
@@ -880,7 +880,7 @@ static void test_dock_config_parse_save_pin_unpin_reorder_hide(void)
 	/* 3. Reorder Move Left / Move Right and Unpin */
 	assert(dock_config_move(&cfg, 0, -1) == false);
 	assert(dock_config_move(&cfg, 1, -1) == true);
-	assert(strcmp(cfg.pinned[0], "firefox") == 0);
+	assert(strcmp(cfg.pinned[0], "browser") == 0);
 	assert(strcmp(cfg.pinned[1], "foot") == 0);
 	assert(dock_config_move(&cfg, 0, +1) == true);
 	assert(strcmp(cfg.pinned[0], "foot") == 0);
@@ -1330,7 +1330,11 @@ static void test_wave35_3mode_vertical_and_smart_dock(void)
 	assert(pin_cnt == 5);
 	assert(total == 6); /* 5 pinned + 1 deduplicated unpinned running app (mpv) */
 	assert(entries[0].pinned && entries[0].running && entries[0].focused && entries[0].win_count == 2);
-	assert(entries[1].pinned && !entries[1].running); /* firefox not running */
+	assert(entries[1].pinned && !entries[1].running); /* browser not running */
+	assert(strcmp(entries[1].cmd, "curve-browser") == 0);
+	assert(dock_app_id_matches("browser", "firefox") == true);
+	assert(dock_app_id_matches("browser", "chromium") == true);
+	assert(dock_app_id_matches("browser", "org.mozilla.firefox") == true);
 	assert(entries[2].pinned && entries[2].running && !entries[2].focused && entries[2].win_count == 1); /* org.xfce.thunar matched thunar! */
 	assert(!entries[5].pinned && entries[5].running && entries[5].win_count == 2 && strcasecmp(entries[5].id, "mpv") == 0);
 
@@ -1488,6 +1492,6 @@ int main(void)
 	test_dock_revolver_fixed_size_and_cyclic_scroll();
 	test_wave35_3mode_vertical_and_smart_dock();
 	test_wave36_ctx_churn_and_vertical_safety();
-	printf("ALL CURVE-SHELL 0.2.8 UNIT TESTS PASSED\n");
+	printf("ALL CURVE-SHELL 0.2.9 UNIT TESTS PASSED\n");
 	return 0;
 }

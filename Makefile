@@ -69,7 +69,9 @@ check: curve-shell test_curve_shell test_audio test_notif
 	./bin/curve-palette --list | grep -q '\[WORKSPACE\]'
 	./bin/curve-palette --list | grep -q '\[POWER\]'
 	./bin/curve-palette --list | grep -q 'Wallpaper Picker'
-	if command -v oksh >/dev/null 2>&1; then oksh -n bin/curve-palette; fi
+	./bin/curve-browser --help >/dev/null
+	./bin/curve-browser --version >/dev/null
+	if command -v oksh >/dev/null 2>&1; then oksh -n bin/curve-palette && oksh -n bin/curve-browser; fi
 	if command -v mandoc >/dev/null 2>&1; then mandoc -Tlint -Wwarning man/curve-shell.1 && mandoc -Tlint -Wwarning man/curve-palette.1; fi
 
 install: curve-shell
@@ -77,6 +79,7 @@ install: curve-shell
 		$(DESTDIR)$(PREFIX)/share/licenses/curve-shell
 	install -m 755 curve-shell $(DESTDIR)$(BINDIR)/curve-shell
 	install -m 755 bin/curve-palette $(DESTDIR)$(BINDIR)/curve-palette
+	install -m 755 bin/curve-browser $(DESTDIR)$(BINDIR)/curve-browser
 	install -m 644 man/curve-shell.1 $(DESTDIR)$(MANDIR)/man1/curve-shell.1
 	install -m 644 man/curve-palette.1 $(DESTDIR)$(MANDIR)/man1/curve-palette.1
 	install -m 644 COPYING $(DESTDIR)$(PREFIX)/share/licenses/curve-shell/COPYING

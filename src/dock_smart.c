@@ -44,6 +44,17 @@ bool dock_app_id_matches(const char *a, const char *b)
 	if (la[0] && lb[0] && strcasecmp(la, lb) == 0)
 		return true;
 	/* Match common browser/terminal aliases */
+	static const char *const BROWSERS[] = {
+		"firefox", "firefox-bin", "navigator", "chromium", "chromium-browser",
+		"ungoogled-chromium", "librewolf", "epiphany", "falkon", "qutebrowser"
+	};
+	bool a_is_b = false, b_is_b = false;
+	for (size_t i = 0; i < sizeof(BROWSERS) / sizeof(BROWSERS[0]); i++) {
+		if (strcasecmp(a, BROWSERS[i]) == 0 || strcasecmp(la, BROWSERS[i]) == 0) a_is_b = true;
+		if (strcasecmp(b, BROWSERS[i]) == 0 || strcasecmp(lb, BROWSERS[i]) == 0) b_is_b = true;
+	}
+	if ((strcasecmp(a, "browser") == 0 && b_is_b) || (strcasecmp(b, "browser") == 0 && a_is_b))
+		return true;
 	if ((strcasecmp(a, "firefox") == 0 && (strcasecmp(b, "navigator") == 0 || strcasecmp(lb, "firefox") == 0)) ||
 	    (strcasecmp(b, "firefox") == 0 && (strcasecmp(a, "navigator") == 0 || strcasecmp(la, "firefox") == 0)))
 		return true;

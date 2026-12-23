@@ -133,7 +133,7 @@ void dock_config_defaults(dock_config_t *cfg)
 	cfg->last_active_mode = DOCK_MODE_CORNER;
 	cfg->dock_hidden = false;
 	static const char *DEFAULTS[5] = {
-		"foot", "firefox", "thunar", "ee", "settings"
+		"foot", "browser", "thunar", "ee", "settings"
 	};
 	for (int i = 0; i < 5 && i < DOCK_MAX_PINNED; i++) {
 		safe_copy(cfg->pinned[cfg->pinned_count++], 64, DEFAULTS[i]);
@@ -442,7 +442,9 @@ static const dock_builtin_entry_t DOCK_BUILTINS[] = {
 	{ "notifications",   "Notifications", "",              "notifications",      PB_BELL,         VIEW_NOTIFICATIONS },
 	{ "app-menu",        "Apps",          "",              "view-app-grid",      PB_APP_GRID,     VIEW_APP_MENU },
 	{ "foot",            "Terminal",      "foot",          "foot",               PB_APP_TERMINAL, VIEW_NONE },
+	{ "browser",         "Browser",       "curve-browser", "web-browser",        PB_APP_BROWSER,  VIEW_NONE },
 	{ "firefox",         "Firefox",       "firefox",       "firefox",            PB_APP_BROWSER,  VIEW_NONE },
+	{ "chromium",        "Chromium",      "chromium",      "chromium",           PB_APP_BROWSER,  VIEW_NONE },
 	{ "thunar",          "Files",         "thunar",        "org.xfce.thunar",    PB_APP_FILES,    VIEW_NONE },
 	{ "ee",              "Easy Editor",   "foot -e ee",    "accessories-text-editor", PB_APP_TEXT, VIEW_NONE },
 	{ "htop",            "Monitor",       "foot -e htop",  "htop",               PB_ACTIVITY,     VIEW_NONE },

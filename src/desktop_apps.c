@@ -270,7 +270,7 @@ void desktop_apps_add_fallbacks(desktop_app_list_t *list)
 		uint32_t glyph;
 	} fallbacks[] = {
 		{ "foot", "Terminal", "Wayland terminal", "foot", "System;TerminalEmulator;", PB_APP_TERMINAL },
-		{ "firefox", "Firefox", "Web browser", "firefox", "Network;WebBrowser;", PB_APP_BROWSER },
+		{ "browser", "Browser", "Default web browser", "curve-browser", "Network;WebBrowser;", PB_APP_BROWSER },
 		{ "thunar", "Files", "File manager", "thunar", "System;FileManager;", PB_APP_FILES },
 		{ "ee", "Easy Editor", "Simple text editor", "foot -e ee", "Utility;TextEditor;", PB_APP_TEXT },
 		{ "netui", "Network", "Wi-Fi & firewall TUI", "foot -e netui", "Network;Settings;", PB_WIFI_4 },
