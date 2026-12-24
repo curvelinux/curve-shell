@@ -56,7 +56,8 @@ uint32_t desktop_app_pick_glyph(const char *name, const char *icon, const char *
 	if (ci_contains(name, "bttui") || ci_contains(name, "bluetooth"))
 		return PB_BLUETOOTH;
 	if (ci_contains(name, "monitor") || ci_contains(name, "htop") ||
-	    ci_contains(name, "btop") || ci_contains(cats, "Monitor"))
+	    ci_contains(name, "btop") || ci_contains(name, "bottom") ||
+	    (name && strcasecmp(name, "btm") == 0) || ci_contains(cats, "Monitor"))
 		return PB_ACTIVITY;
 	if (ci_contains(name, "discord") || ci_contains(name, "telegram") ||
 	    ci_contains(name, "chat") || ci_contains(name, "slack") ||
@@ -276,7 +277,7 @@ void desktop_apps_add_fallbacks(desktop_app_list_t *list)
 		{ "ee", "Easy Editor", "Simple text editor", "foot -e ee", "Utility;TextEditor;", PB_APP_TEXT },
 		{ "netui", "Network", "Wi-Fi & firewall TUI", "foot -e netui", "Network;Settings;", PB_WIFI_4 },
 		{ "bttui", "Bluetooth", "Bluetooth manager", "foot -e bttui", "Network;Settings;", PB_BLUETOOTH },
-		{ "htop", "System Monitor", "CPU & memory", "foot -e htop", "System;Monitor;", PB_ACTIVITY },
+		{ "monitor", "System Monitor", "CPU & memory", "curve-monitor", "System;Monitor;", PB_ACTIVITY },
 		{ "settings", "Settings", "Control center & dock", "curve-shell --quick-settings", "Settings;", PB_SETTINGS },
 		{ "curve-wallpaper", "Wallpapers", "Desktop picture picker", "curve-shell --wallpaper", "Settings;DesktopSettings;", PB_APP_IMAGE },
 	};

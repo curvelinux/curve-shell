@@ -448,6 +448,7 @@ static const dock_builtin_entry_t DOCK_BUILTINS[] = {
 	{ "files",           "Files",         "curve-files",   "system-file-manager", PB_APP_FILES,   VIEW_NONE },
 	{ "thunar",          "Files",         "thunar",        "org.xfce.thunar",    PB_APP_FILES,    VIEW_NONE },
 	{ "ee",              "Easy Editor",   "foot -e ee",    "accessories-text-editor", PB_APP_TEXT, VIEW_NONE },
+	{ "monitor",         "Monitor",       "curve-monitor", "utilities-system-monitor", PB_ACTIVITY, VIEW_NONE },
 	{ "htop",            "Monitor",       "foot -e htop",  "htop",               PB_ACTIVITY,     VIEW_NONE },
 	{ "palette",         "Palette",       "curve-palette", "system-search",      PB_SEARCH,       VIEW_NONE },
 	{ "netui",           "NetUI",         "foot -e netui", "network-wireless",   PB_WIFI_4,       VIEW_NONE },

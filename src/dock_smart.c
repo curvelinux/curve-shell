@@ -66,6 +66,17 @@ bool dock_app_id_matches(const char *a, const char *b)
 	}
 	if ((strcasecmp(a, "files") == 0 && b_is_fm) || (strcasecmp(b, "files") == 0 && a_is_fm))
 		return true;
+	static const char *const SYSTEM_MONITORS[] = {
+		"curve-monitor", "btm", "bottom", "htop", "btop", "top",
+		"resources", "missioncenter", "gnome-system-monitor", "xfce4-taskmanager"
+	};
+	bool a_is_mon = false, b_is_mon = false;
+	for (size_t i = 0; i < sizeof(SYSTEM_MONITORS) / sizeof(SYSTEM_MONITORS[0]); i++) {
+		if (strcasecmp(a, SYSTEM_MONITORS[i]) == 0 || strcasecmp(la, SYSTEM_MONITORS[i]) == 0) a_is_mon = true;
+		if (strcasecmp(b, SYSTEM_MONITORS[i]) == 0 || strcasecmp(lb, SYSTEM_MONITORS[i]) == 0) b_is_mon = true;
+	}
+	if ((strcasecmp(a, "monitor") == 0 && b_is_mon) || (strcasecmp(b, "monitor") == 0 && a_is_mon))
+		return true;
 	if ((strcasecmp(a, "firefox") == 0 && (strcasecmp(b, "navigator") == 0 || strcasecmp(lb, "firefox") == 0)) ||
 	    (strcasecmp(b, "firefox") == 0 && (strcasecmp(a, "navigator") == 0 || strcasecmp(la, "firefox") == 0)))
 		return true;

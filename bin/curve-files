@@ -8,7 +8,7 @@
 #   4. xdg-open fallback (when path arguments are provided)
 set -eu
 
-CURVE_FILES_VERSION="0.2.10"
+CURVE_FILES_VERSION="0.2.11"
 
 case "${1:-}" in
 --help|-h)

@@ -73,7 +73,9 @@ check: curve-shell test_curve_shell test_audio test_notif
 	./bin/curve-browser --version >/dev/null
 	./bin/curve-files --help >/dev/null
 	./bin/curve-files --version >/dev/null
-	if command -v oksh >/dev/null 2>&1; then oksh -n bin/curve-palette && oksh -n bin/curve-browser && oksh -n bin/curve-files; fi
+	./bin/curve-monitor --help >/dev/null
+	./bin/curve-monitor --version >/dev/null
+	if command -v oksh >/dev/null 2>&1; then oksh -n bin/curve-palette && oksh -n bin/curve-browser && oksh -n bin/curve-files && oksh -n bin/curve-monitor; fi
 	if command -v mandoc >/dev/null 2>&1; then mandoc -Tlint -Wwarning man/curve-shell.1 && mandoc -Tlint -Wwarning man/curve-palette.1; fi
 
 install: curve-shell
@@ -83,6 +85,7 @@ install: curve-shell
 	install -m 755 bin/curve-palette $(DESTDIR)$(BINDIR)/curve-palette
 	install -m 755 bin/curve-browser $(DESTDIR)$(BINDIR)/curve-browser
 	install -m 755 bin/curve-files $(DESTDIR)$(BINDIR)/curve-files
+	install -m 755 bin/curve-monitor $(DESTDIR)$(BINDIR)/curve-monitor
 	install -m 644 man/curve-shell.1 $(DESTDIR)$(MANDIR)/man1/curve-shell.1
 	install -m 644 man/curve-palette.1 $(DESTDIR)$(MANDIR)/man1/curve-palette.1
 	install -m 644 COPYING $(DESTDIR)$(PREFIX)/share/licenses/curve-shell/COPYING

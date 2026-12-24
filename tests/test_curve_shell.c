@@ -1339,6 +1339,12 @@ static void test_wave35_3mode_vertical_and_smart_dock(void)
 	assert(dock_app_id_matches("files", "thunar") == true);
 	assert(dock_app_id_matches("files", "org.xfce.thunar") == true);
 	assert(dock_app_id_matches("files", "lf") == true);
+	assert(dock_app_id_matches("monitor", "curve-monitor") == true);
+	assert(dock_app_id_matches("monitor", "btm") == true);
+	assert(dock_app_id_matches("monitor", "bottom") == true);
+	assert(dock_app_id_matches("monitor", "htop") == true);
+	assert(desktop_app_pick_glyph("bottom", "bottom-system-monitor", "System;Monitor;") == PB_ACTIVITY);
+	assert(desktop_app_pick_glyph("btm", "", "") == PB_ACTIVITY);
 	assert(entries[2].pinned && entries[2].running && !entries[2].focused && entries[2].win_count == 1); /* org.xfce.thunar matched files! */
 	assert(!entries[5].pinned && entries[5].running && entries[5].win_count == 2 && strcasecmp(entries[5].id, "mpv") == 0);
 
@@ -1496,6 +1502,6 @@ int main(void)
 	test_dock_revolver_fixed_size_and_cyclic_scroll();
 	test_wave35_3mode_vertical_and_smart_dock();
 	test_wave36_ctx_churn_and_vertical_safety();
-	printf("ALL CURVE-SHELL 0.2.10 UNIT TESTS PASSED\n");
+	printf("ALL CURVE-SHELL 0.2.11 UNIT TESTS PASSED\n");
 	return 0;
 }
