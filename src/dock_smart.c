@@ -55,6 +55,17 @@ bool dock_app_id_matches(const char *a, const char *b)
 	}
 	if ((strcasecmp(a, "browser") == 0 && b_is_b) || (strcasecmp(b, "browser") == 0 && a_is_b))
 		return true;
+	static const char *const FILE_MANAGERS[] = {
+		"thunar", "pcmanfm", "nautilus", "dolphin", "nemo", "caja",
+		"lf", "yazi", "ranger", "nnn", "mc"
+	};
+	bool a_is_fm = false, b_is_fm = false;
+	for (size_t i = 0; i < sizeof(FILE_MANAGERS) / sizeof(FILE_MANAGERS[0]); i++) {
+		if (strcasecmp(a, FILE_MANAGERS[i]) == 0 || strcasecmp(la, FILE_MANAGERS[i]) == 0) a_is_fm = true;
+		if (strcasecmp(b, FILE_MANAGERS[i]) == 0 || strcasecmp(lb, FILE_MANAGERS[i]) == 0) b_is_fm = true;
+	}
+	if ((strcasecmp(a, "files") == 0 && b_is_fm) || (strcasecmp(b, "files") == 0 && a_is_fm))
+		return true;
 	if ((strcasecmp(a, "firefox") == 0 && (strcasecmp(b, "navigator") == 0 || strcasecmp(lb, "firefox") == 0)) ||
 	    (strcasecmp(b, "firefox") == 0 && (strcasecmp(a, "navigator") == 0 || strcasecmp(la, "firefox") == 0)))
 		return true;

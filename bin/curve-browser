@@ -8,7 +8,7 @@
 #   4. xdg-open fallback (when URL arguments are provided)
 set -eu
 
-CURVE_BROWSER_VERSION="0.2.9"
+CURVE_BROWSER_VERSION="0.2.10"
 
 case "${1:-}" in
 --help|-h)

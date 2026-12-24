@@ -47,7 +47,8 @@ uint32_t desktop_app_pick_glyph(const char *name, const char *icon, const char *
 	    ci_contains(cats, "WebBrowser"))
 		return PB_APP_BROWSER;
 	if (ci_contains(name, "file") || ci_contains(name, "thunar") ||
-	    ci_contains(name, "pcmanfm") || ci_contains(cats, "FileManager"))
+	    ci_contains(name, "pcmanfm") || (name && strcasecmp(name, "lf") == 0) ||
+	    ci_contains(cats, "FileManager"))
 		return PB_APP_FILES;
 	if (ci_contains(name, "netui") || ci_contains(name, "network") ||
 	    ci_contains(name, "wifi"))
@@ -271,7 +272,7 @@ void desktop_apps_add_fallbacks(desktop_app_list_t *list)
 	} fallbacks[] = {
 		{ "foot", "Terminal", "Wayland terminal", "foot", "System;TerminalEmulator;", PB_APP_TERMINAL },
 		{ "browser", "Browser", "Default web browser", "curve-browser", "Network;WebBrowser;", PB_APP_BROWSER },
-		{ "thunar", "Files", "File manager", "thunar", "System;FileManager;", PB_APP_FILES },
+		{ "files", "Files", "Default file manager", "curve-files", "System;FileManager;", PB_APP_FILES },
 		{ "ee", "Easy Editor", "Simple text editor", "foot -e ee", "Utility;TextEditor;", PB_APP_TEXT },
 		{ "netui", "Network", "Wi-Fi & firewall TUI", "foot -e netui", "Network;Settings;", PB_WIFI_4 },
 		{ "bttui", "Bluetooth", "Bluetooth manager", "foot -e bttui", "Network;Settings;", PB_BLUETOOTH },

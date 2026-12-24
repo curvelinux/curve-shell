@@ -1,0 +1,139 @@
+#!/bin/sh
+# SPDX-License-Identifier: 0BSD
+# curve-files: launch the default or installed file manager without pinning one.
+# Resolution order:
+#   1. $FILE_MANAGER (colon-separated; skips curve-files and xdg-open)
+#   2. XDG default handler for inode/directory (handles Terminal=true, recursion-guarded)
+#   3. First installed file manager in PATH (GUI or terminal via curve-terminal/foot/st)
+#   4. xdg-open fallback (when path arguments are provided)
+set -eu
+
+CURVE_FILES_VERSION="0.2.10"
+
+case "${1:-}" in
+--help|-h)
+	printf 'usage: curve-files [path ...]\n'
+	exit 0
+	;;
+--version|-V)
+	printf 'curve-files %s\n' "$CURVE_FILES_VERSION"
+	exit 0
+	;;
+esac
+
+_is_self_or_xdg() {
+	_base=${1##*/}
+	case "$_base" in
+	curve-files|xdg-open) return 0 ;;
+	*) return 1 ;;
+	esac
+}
+
+_is_tui_fm() {
+	_base=${1##*/}
+	case "$_base" in
+	lf|yazi|ranger|nnn|mc|vifm) return 0 ;;
+	*) return 1 ;;
+	esac
+}
+
+_exec_term() {
+	if command -v curve-terminal >/dev/null 2>&1; then
+		exec curve-terminal "$@"
+	elif [ -n "${TERMINAL:-}" ] && command -v "$TERMINAL" >/dev/null 2>&1; then
+		exec "$TERMINAL" -e "$@"
+	elif [ -n "${WAYLAND_DISPLAY:-}" ] && command -v foot >/dev/null 2>&1; then
+		exec foot -e "$@"
+	elif command -v st >/dev/null 2>&1; then
+		exec st -e "$@"
+	elif command -v foot >/dev/null 2>&1; then
+		exec foot -e "$@"
+	fi
+	printf 'curve-files: no terminal emulator installed\n' >&2
+	exit 1
+}
+
+_run_desktop_exec() {
+	_cmd_str=$1
+	_is_term=$2
+	shift 2
+	set -f
+	_bin=${_cmd_str%% *}
+	if [ -z "$_bin" ] || _is_self_or_xdg "$_bin" || ! command -v "$_bin" >/dev/null 2>&1; then
+		set +f
+		return 1
+	fi
+	if [ "$_is_term" = "true" ] || [ "$_is_term" = "True" ]; then
+		CURVE_FILES_ACTIVE=1 _exec_term $_cmd_str "$@"
+	else
+		CURVE_FILES_ACTIVE=1 exec $_cmd_str "$@"
+	fi
+}
+
+if [ -n "${FILE_MANAGER:-}" ]; then
+	_old_ifs=$IFS
+	IFS=:
+	for _fm in $FILE_MANAGER; do
+		IFS=$_old_ifs
+		[ -n "$_fm" ] || { IFS=:; continue; }
+		if ! _is_self_or_xdg "$_fm" && command -v "$_fm" >/dev/null 2>&1; then
+			if _is_tui_fm "$_fm"; then
+				CURVE_FILES_ACTIVE=1 _exec_term "$_fm" "$@"
+			else
+				CURVE_FILES_ACTIVE=1 exec "$_fm" "$@"
+			fi
+		fi
+		IFS=:
+	done
+	IFS=$_old_ifs
+fi
+
+if [ -z "${CURVE_FILES_ACTIVE:-}" ] && command -v xdg-mime >/dev/null 2>&1; then
+	_def=$(xdg-mime query default inode/directory 2>/dev/null || :)
+	if [ -n "$_def" ] && [ "$_def" != "curve-files.desktop" ]; then
+		_search_dirs="${XDG_DATA_HOME:-$HOME/.local/share}:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+		_old_ifs=$IFS
+		IFS=:
+		for _d in $_search_dirs; do
+			IFS=$_old_ifs
+			[ -n "$_d" ] || { IFS=:; continue; }
+			_df="$_d/applications/$_def"
+			if [ -r "$_df" ]; then
+				_exec=$(awk '
+					/^\[Desktop Entry\]/{in_e=1; next}
+					/^\[/{in_e=0}
+					in_e && /^Exec=/{sub(/^Exec=/,""); print; exit}
+				' "$_df" | sed 's/[[:space:]]*%[fFuUdDnNickvm]//g; s/[[:space:]]*$//')
+				_term=$(awk '
+					/^\[Desktop Entry\]/{in_e=1; next}
+					/^\[/{in_e=0}
+					in_e && /^Terminal=/{sub(/^Terminal=/,""); print; exit}
+				' "$_df")
+				if [ -n "$_exec" ]; then
+					_run_desktop_exec "$_exec" "${_term:-false}" "$@" || :
+				fi
+			fi
+			IFS=:
+		done
+		IFS=$_old_ifs
+	fi
+fi
+
+for _fm in thunar pcmanfm nautilus dolphin nemo caja; do
+	if command -v "$_fm" >/dev/null 2>&1; then
+		CURVE_FILES_ACTIVE=1 exec "$_fm" "$@"
+	fi
+done
+
+for _fm in lf yazi ranger nnn mc; do
+	if command -v "$_fm" >/dev/null 2>&1; then
+		CURVE_FILES_ACTIVE=1 _exec_term "$_fm" "$@"
+	fi
+done
+
+if [ -z "${CURVE_FILES_ACTIVE:-}" ] && [ "$#" -gt 0 ] && command -v xdg-open >/dev/null 2>&1; then
+	CURVE_FILES_ACTIVE=1 exec xdg-open "$@"
+fi
+
+printf 'curve-files: no file manager installed\n' >&2
+exit 1
